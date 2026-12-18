@@ -1,0 +1,35 @@
+# .NET build output
+bin/
+obj/
+out/
+*.pdb
+*.user
+.vs/
+
+# Windows binaries and installers (build them locally, do not commit)
+*.exe
+*.dll
+*.msi
+
+# Downloads / archives (Java runtime, Wine builds, ...)
+*.tar.gz
+*.tar.xz
+*.zip
+
+# Logs and traces
+*.log
+hs_err_pid*
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Editor / OS files
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
