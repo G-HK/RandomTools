@@ -23,3 +23,7 @@ Each script or tool has its own folder with:
 - `README.md`: what it is, why it is needed, how to use it
 - the scripts / source code
 - `screenshot.png` where it makes sense
+
+## License
+
+[MIT](LICENSE)
