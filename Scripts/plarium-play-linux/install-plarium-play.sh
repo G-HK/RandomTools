@@ -4,7 +4,8 @@
 # What it does:
 #   1. Downloads a portable Wine build (Kron4ek, wow64) into the Bottles runner folder.
 #   2. Creates a dedicated Wine prefix (~/Games/plarium-prefix), set to Windows 10.
-#   3. Disables WPF hardware acceleration (otherwise the installer window is black).
+#   3. Disables WPF hardware acceleration (otherwise the installer window is black), and the GPU path
+#      of flash_wrapper.exe (otherwise Flash games such as Stormfall show a black screen).
 #   4. Installs the start.exe fix from Tools/wine-start-fix (needed for Facebook/Google login).
 #   5. Runs PlariumPlaySetup.exe (click "Continue" in its window).
 #   6. Adds an app menu entry and a plariumplay:// link handler (login callback).
@@ -44,6 +45,14 @@ fi
 "$WINE_BIN/wineboot" -i
 "$WINE_BIN/wine" reg add 'HKCU\Software\Wine' /v Version /d win10 /f
 "$WINE_BIN/wine" reg add 'HKCU\Software\Microsoft\Avalon.Graphics' /v DisableHWAcceleration /t REG_DWORD /d 1 /f
+
+# Flash games (e.g. Stormfall: Age of War) run in flash_wrapper.exe, an old CEF browser whose GPU path
+# (ANGLE: libGLESv2/libEGL on Direct3D) shows only a black window under Wine. Disabling those two DLLs
+# for flash_wrapper.exe only makes CEF fall back to software rendering.
+# Do NOT disable d3d9/d3d11 instead: libcef.dll imports them, so flash_wrapper.exe would not start at all.
+FW_KEY='HKCU\Software\Wine\AppDefaults\flash_wrapper.exe\DllOverrides'
+"$WINE_BIN/wine" reg add "$FW_KEY" /v libglesv2 /d "" /f
+"$WINE_BIN/wine" reg add "$FW_KEY" /v libegl /d "" /f
 
 # 4. start.exe fix
 "$FIX_DIR/build.sh"
